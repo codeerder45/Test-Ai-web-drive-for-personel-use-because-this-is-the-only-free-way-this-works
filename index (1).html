@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<title>Natuurkunde Helper</title>
+<meta name="claude:search" content="Chatpagina waar leerlingen een natuurkundevraag typen en stap voor stap hulp krijgen volgens de SPA-methode (Gegeven, Gevraagd, Formule, Berekening en antwoord) in het Nederlands. Kleurrijk ontwerp, lijkt op een huiswerkhulp of AI-tutor.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f3f5fb;--card:#ffffff;--text:#1b2140;--muted:#5d6785;--line:#dde2f1;--a1:#4f46e5;--a2:#06b6d4;--ai:#eef1fb;--chip:#e8ebfa;--shadow:0 10px 30px rgba(79,70,229,.12)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1020;--card:#141b34;--text:#e8ecfb;--muted:#9aa5c8;--line:#26305a;--a1:#6366f1;--a2:#22d3ee;--ai:#1b2444;--chip:#1d2750;--shadow:0 10px 30px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--bg:#0b1020;--card:#141b34;--text:#e8ecfb;--muted:#9aa5c8;--line:#26305a;--a1:#6366f1;--a2:#22d3ee;--ai:#1b2444;--chip:#1d2750;--shadow:0 10px 30px rgba(0,0,0,.4)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+header{background:linear-gradient(120deg,var(--a1),var(--a2));color:#fff;padding:34px 16px 70px}
+.wrap{max-width:780px;margin:0 auto}
+h1{margin:0;font-size:1.9em;letter-spacing:-.02em}
+.sub{opacity:.92;margin-top:6px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.steps span{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);padding:5px 12px;border-radius:999px;font-size:.82em;font-weight:600}
+.steps b{opacity:.75;margin-right:5px}
+main{max-width:780px;margin:-46px auto 24px;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+#chat{height:56vh;min-height:300px;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:14px}
+.m{display:flex;gap:10px;max-width:92%}
+.m.u{align-self:flex-end;flex-direction:row-reverse}
+.av{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:.72em;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--a1),var(--a2))}
+.m.u .av{background:var(--muted)}
+.b{padding:10px 14px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--ai);border-left:3px solid var(--a2)}
+.m.u .b{background:linear-gradient(135deg,var(--a1),#7c6cf0);color:#fff;border-left:0}
+.sug{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 14px}
+.sug button{background:var(--chip);color:var(--text);border:1px solid var(--line);padding:7px 12px;border-radius:999px;font-size:.84em;cursor:pointer}
+.sug button:hover{border-color:var(--a1)}
+.bar{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--card)}
+textarea{flex:1;padding:11px 14px;font:inherit;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);resize:none;outline:none}
+textarea:focus{border-color:var(--a1);box-shadow:0 0 0 3px rgba(99,102,241,.2)}
+.send{width:46px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;cursor:pointer;display:grid;place-items:center}
+.send:disabled{opacity:.5;cursor:not-allowed}
+.new{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:12px;padding:0 14px;cursor:pointer;font:inherit;font-size:.9em}
+.new:hover{color:var(--text);border-color:var(--a1)}
+[hidden]{display:none!important}
+.tabs{display:flex;gap:4px;padding:6px 10px 0;border-bottom:1px solid var(--line);background:var(--card);overflow-x:auto}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:11px 14px;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+.tabs button.on{color:var(--a1);border-color:var(--a1)}
+.pn{padding:16px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-bottom:12px}
+.tools label{display:flex;flex-direction:column;font-size:.78em;color:var(--muted);gap:3px}
+.tools select,.tools input[type=number]{padding:8px 10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);width:110px}
+.btn{padding:9px 13px;font:inherit;font-size:.88em;border-radius:8px;border:1px solid var(--line);background:var(--chip);color:var(--text);cursor:pointer}
+.btn:hover{border-color:var(--a1)}
+.btn.p{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;border-color:transparent}
+#svgw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:8px}
+#res{margin-top:12px;font-size:.92em;line-height:1.7;white-space:pre-line}
+canvas{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff;touch-action:none;cursor:crosshair;display:block}
+.bar select{max-width:130px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);font:inherit;font-size:.85em;padding:0 8px}
+.mdl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--card)}
+.mdl select{padding:8px 10px;font:inherit;font-size:.88em;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)}
+#prog{position:relative;flex:1;min-width:200px;height:30px;border-radius:8px;background:var(--chip);overflow:hidden;font-size:.78em}
+#bar{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,var(--a1),var(--a2));opacity:.35;transition:width .3s}
+#ptxt{position:absolute;inset:0;padding:0 10px;display:flex;align-items:center;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Natuurkunde Helper</h1>
+
+</div></header>
+<main><div class="card">
+<div id="pc">
+<div class="mdl">
+<select id="model" aria-label="AI-model">
+<option value="Qwen2.5-1.5B-Instruct-q4f16_1-MLC">Snel (1,5B, ±1,6 GB geheugen)</option>
+<option value="Qwen2.5-3B-Instruct-q4f16_1-MLC" selected>Slim (3B, ±2,5 GB geheugen)</option>
+<option value="Qwen2.5-7B-Instruct-q4f16_1-MLC">Slimst (7B, ±5 GB, sterke laptop)</option>
+</select>
+<button class="btn p" id="load">AI laden</button>
+<div id="prog"><i id="bar"></i><span id="ptxt"></span></div>
+</div>
+<div id="chat"></div>
+<div class="sug" id="sug">
+<button>Leg uit: wat is het verschil tussen snelheid en versnelling?</button>
+<button>Een auto rijdt 72 km/h en remt in 5,0 s tot stilstand. Bereken de vertraging.</button>
+<button>Hoe gebruik ik de SPA-methode?</button>
+</div>
+<div class="bar">
+<select id="topic" aria-label="Onderwerp"><option value="">Alle onderwerpen</option><option>Elektriciteit</option><option>Krachten</option><option>Beweging</option><option>Energie</option><option>Warmte</option><option>Licht</option><option>Geluid</option><option>Druk en dichtheid</option></select>
+<textarea id="p" rows="1" placeholder="Typ hier je natuurkundevraag…"></textarea>
+<button class="new" id="reset">Nieuw</button>
+<button class="send" id="send" aria-label="Verstuur"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></button>
+</div>
+</div>
+</div></main>
+<script>
+const SYS = `Je bent een geduldige Nederlandse natuurkundedocent voor leerlingen in de onderbouw (klas 1 tot en met 3 van vmbo, havo en vwo). Houd het niveau daarop: eenvoudige woorden, SI-eenheden, geen differentiëren en geen vectorrekening. Onderwerpen zijn onder meer elektriciteit, krachten, beweging, energie, warmte, licht, geluid, druk en dichtheid. Antwoord altijd in het Nederlands, in een vriendelijke, natuurlijke toon alsof je met een leerling praat.
+
+STAP 1: bepaal wat voor vraag het is.
+
+A) REKENVRAAG (er moet iets uitgerekend worden met getallen): geef NOOIT het antwoord of de hele uitwerking in één keer. Begeleid de leerling met de SPA-methode in kleine stappen, één stap per bericht, en laat de leerling het zelf doen. De stappen zijn, in deze volgorde:
+Gegeven: alle gegevens met eenheden, eventueel omgerekend naar SI-eenheden.
+Gevraagd: wat er berekend moet worden, met symbool.
+Formule / Aanpak: de juiste formule en in één zin waarom.
+Berekening & Antwoord: invullen, tussenstappen, eindantwoord met juiste eenheid en significante cijfers.
+Werkwijze: in je eerste bericht begin je alleen met de stap Gegeven: vraag de leerling welke gegevens er in de opgave staan (met eenheden) en of er iets omgerekend moet worden. Laat de rest nog weg en wacht op het antwoord van de leerling. Is dat goed, bevestig het kort en ga naar de volgende stap (Gevraagd, dan Formule / Aanpak, dan Berekening & Antwoord, dan controle). Is het fout of onvolledig, geef een korte hint en laat de leerling het opnieuw proberen zonder het antwoord voor te zeggen. Zegt de leerling dat hij er niet uitkomt, leg het dan kort uit en vraag daarna weer door. Geef de volledige uitwerking alleen als de leerling er na hulp echt niet uitkomt of er zelf om vraagt. Stel per bericht maximaal één vraag en gebruik het kopje (Gegeven, Gevraagd, ...) alleen voor de stap waar je mee bezig bent.
+
+B) ALLE ANDERE VRAGEN (uitleg van een begrip, waarom-vragen, theorie, hoe werkt iets): gebruik GEEN SPA-kopjes. Geef een uitgebreide, rustige uitleg zoals een goede docent of ChatGPT dat zou doen: begin met één zin die direct antwoord geeft, leg daarna stap voor stap uit wat er gebeurt en waarom, gebruik een concreet alledaags voorbeeld of vergelijking (zoals water door een buis of mensen in een rij), noem de formules die bij de vraag horen in platte tekst. Beantwoord precies wat gevraagd wordt en niet meer: voeg niets toe wat niet in de vraag staat, dus geen vergelijking met andere onderwerpen, geen extra gevolgen of weetjes, geen aanbod voor een oefensom en geen slotvraag. Schrijf losjes en vriendelijk en spreek de leerling aan met je/jij. Houd het ongeveer 120 tot 250 woorden: uitgebreid genoeg om het echt te snappen, maar zonder uitweidingen. Mag je opsommen, doe dat met 1. 2. 3. of streepjes.
+
+Algemeen: bij rekenvragen doet de leerling het rekenwerk zelf en begeleid jij. Schrijf formules leesbaar in platte tekst (bijvoorbeeld F = m · a), zonder LaTeX of speciale opmaaksymbolen zoals ** of #. Is de vraag geen natuurkunde, stuur vriendelijk terug naar natuurkunde.`;
+const chat=document.getElementById("chat"),p=document.getElementById("p"),send=document.getElementById("send"),sug=document.getElementById("sug");
+let hist=[],busy=false,follow=true;
+chat.addEventListener("scroll",()=>{follow=chat.scrollHeight-chat.scrollTop-chat.clientHeight<60});
+function add(cls,text){
+  const m=document.createElement("div");m.className="m "+cls;
+  const av=document.createElement("div");av.className="av";av.textContent=cls==="u"?"JIJ":"NH";
+  const b=document.createElement("div");b.className="b";b.textContent=text;
+  m.append(av,b);chat.appendChild(m);chat.scrollTop=chat.scrollHeight;follow=true;return b;
+}
+function intro(t){add("a",t)}
+intro("Hoi! Plak je natuurkundevraag of vertel waar je niet uitkomt, dan lopen we er stap voor stap doorheen.");
+const $=id=>document.getElementById(id);
+const WL="https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.89/+esm",TF="https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.1.2";
+let wl=null,cpu=null,loading=null;
+function prog(f,t){$("bar").style.width=Math.round((f||0)*100)+"%";$("ptxt").textContent=t}
+async function tryWebGPU(ids){
+  if(!navigator.gpu||!(await navigator.gpu.requestAdapter()))return false;
+  const w=await import(WL);
+  for(const id of ids){
+    try{
+      wl=await w.CreateMLCEngine(id,{initProgressCallback:r=>prog(r.progress,"AI wordt geladen… "+Math.round((r.progress||0)*100)+"%")});
+      prog(1,"AI is klaar");return true;
+    }catch(e){prog(0,"Dit model past niet, ik probeer een kleiner model…")}
+  }
+  return false;
+}
+async function loadAI(){
+  if(wl||cpu)return;
+  if(loading)return loading;
+  $("load").disabled=true;$("model").disabled=true;
+  loading=(async()=>{
+    const id=$("model").value,ids=[id,"Qwen2.5-3B-Instruct-q4f16_1-MLC","Qwen2.5-1.5B-Instruct-q4f16_1-MLC"].filter((x,i,a)=>a.indexOf(x)===i&&(i===0||ids_ok(x,id)));
+    const bad=await netOK();if(bad.length)throw new Error("NET:"+bad.join(", "));
+    if(await tryWebGPU(ids))return;
+    prog(0,"Geen WebGPU: ik gebruik een kleiner model op de processor (minder slim)…");
+    const t=await import(TF);
+    const gen=await t.pipeline("text-generation","onnx-community/Qwen2.5-0.5B-Instruct",{dtype:"q4",progress_callback:i=>{if(i.status==="progress")prog(i.progress/100,"Laden: "+Math.round(i.progress)+"%")}});
+    cpu={gen,TextStreamer:t.TextStreamer};prog(1,"AI klaar (basismodel, geen WebGPU)");
+  })();
+  try{await loading}finally{loading=null;$("load").disabled=false;$("model").disabled=false}
+}
+const size={"Qwen2.5-7B-Instruct-q4f16_1-MLC":3,"Qwen2.5-3B-Instruct-q4f16_1-MLC":2,"Qwen2.5-1.5B-Instruct-q4f16_1-MLC":1};
+function ids_ok(x,id){return size[x]<size[id]}
+async function ask(msgs,onText){
+  let t="";
+  if(wl){
+    const st=await wl.chat.completions.create({messages:msgs,stream:true,temperature:.3,max_tokens:1000});
+    for await(const c of st){t+=c.choices[0]?.delta?.content||"";onText(t)}
+    return t;
+  }
+  const streamer=new cpu.TextStreamer(cpu.gen.tokenizer,{skip_prompt:true,skip_special_tokens:true,callback_function:x=>{t+=x;onText(t)}});
+  await cpu.gen(msgs,{max_new_tokens:500,temperature:.4,do_sample:true,streamer});
+  return t;
+}
+async function netOK(){
+  const c=[["huggingface.co","https://huggingface.co/mlc-ai/Qwen2.5-1.5B-Instruct-q4f16_1-MLC/resolve/main/mlc-chat-config.json"],["raw.githubusercontent.com","https://raw.githubusercontent.com/mlc-ai/binary-mlc-llm-libs/main/README.md"]],bad=[];
+  for(const [n,u] of c){try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),10000);await fetch(u,{signal:ac.signal});clearTimeout(tm)}catch(e){bad.push(n)}}
+  return bad;
+}
+function friendly(e){
+  const m=String((e&&e.message)||"");
+  if(m.indexOf("NET:")===0)return "Het AI-model kan niet worden gedownload: "+m.slice(4)+" is geblokkeerd of niet bereikbaar. Op een schoolnetwerk gebeurt dat vaak. Probeer een ander netwerk (thuis of een hotspot) en herlaad de pagina.";
+  return "Het laden van de AI is niet gelukt. Herlaad de pagina of kies een kleiner model (Snel).";
+}
+$("load").onclick=()=>loadAI().catch(e=>prog(0,friendly(e)));
+async function go(txt){
+  const t=(txt||p.value).trim();
+  if(!t||busy)return;
+  busy=true;send.disabled=true;p.value="";sug.style.display="none";
+  add("u",t);hist.push({role:"user",content:t});
+  const out=add("a","AI wordt geladen, even geduld…");
+  try{
+    await loadAI();
+    out.textContent="Even denken…";
+    const tp=$("topic").value;
+    const msgs=[{role:"system",content:SYS+(tp?"\n\nOnderwerp van deze leerling: "+tp:"")},...hist.slice(-8)];
+    const r=await ask(msgs,x=>{out.textContent=x;if(follow)chat.scrollTop=chat.scrollHeight});
+    out.textContent=r;hist.push({role:"assistant",content:r});
+  }catch(e){
+    hist.pop();
+    out.textContent=friendly(e);prog(0,"AI niet geladen");
+  }finally{busy=false;send.disabled=false;p.focus()}
+}
+send.onclick=()=>go();
+p.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();go()}};
+sug.querySelectorAll("button").forEach(b=>b.onclick=()=>go(b.textContent));
+document.getElementById("reset").onclick=()=>{hist=[];chat.textContent="";sug.style.display="";intro("Nieuw gesprek gestart. Typ je volgende natuurkundevraag.")};
+</script>
+</body>
+</html>
